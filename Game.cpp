@@ -21,6 +21,9 @@ void Game::Update()
 		TurnUpdate(player);
 		break;
 	case BotTurn:
+		while (!WaitForSeconds(BotTurnDelay))
+			return;
+		elapsedSeconds = 0.0;
 		TurnUpdate(bot);
 		break;
 	case GameOver:
@@ -95,6 +98,12 @@ void Game::SwitchTurn()
 		gameState = BotTurn;
 	else
 		gameState = PlayerTurn;
+}
+
+bool Game::WaitForSeconds(float seconds)
+{
+	elapsedSeconds += GetFrameTime();
+	return elapsedSeconds >= seconds;
 }
 
 void Game::GameOverUpdate()

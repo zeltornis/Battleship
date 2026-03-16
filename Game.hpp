@@ -37,6 +37,8 @@ private:
 	inline static constexpr std::array<int, 10> shipSizes
 		= { 4, 3, 3, 2, 2, 2, 1, 1, 1, 1 };
 
+	inline static constexpr float BotTurnDelay = 0.5;
+
 	enum GameState {
 		ShipPlacement,
 		GamePreparation,
@@ -50,6 +52,9 @@ private:
 	void GamePreparationUpdate();
 	void TurnUpdate(Actor& activeActor);
 	void SwitchTurn();
+	bool WaitForSeconds(float seconds);
 	void GameOverUpdate();
+
+	float elapsedSeconds{ 0.0 };
 };
 
