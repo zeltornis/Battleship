@@ -15,6 +15,7 @@ private:
 	inline static constexpr Color kShipColor = BLACK;
 	inline static constexpr Color kShipPlacementColor = YELLOW;
 	inline static constexpr Color kShipHitColor = RED;
+	inline static constexpr Color kShipSunkColor = BROWN;
 	inline static constexpr Color kHighlightColor = BLACK;
 
 	Color currentColor = kDefaultColor;
@@ -78,6 +79,9 @@ public:
 			break;
 		case State::ShipHit:
 			currentColor = kShipHitColor;
+			break;
+		case State::ShipSunk:
+			currentColor = kShipSunkColor;
 			break;
 		}
 	}

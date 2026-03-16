@@ -1,6 +1,7 @@
 #include "Grid.hpp"
 #include "raymath.h"
 #include <stack>
+#include <unordered_set>
 
 void Grid::ShowShipToPlace(Vector2 mousePosition, int shipSize, bool isVertical)
 {
@@ -71,7 +72,9 @@ Grid::ShotResult Grid::FloodFillShip(Cell& target)
 
 	// Flood-fill to see if any connected Ship cells remain
 	std::stack<Cell*> toProcess;
+	std::unordered_set<Cell*> visited;
 	toProcess.push(&target);
+	visited.insert(&target);
 
 	while (!toProcess.empty()) {
 		Cell* current = toProcess.top();
@@ -86,15 +89,22 @@ Grid::ShotResult Grid::FloodFillShip(Cell& target)
 				// Found another intact part of the ship
 				return ShotResult::Hit;
 			}
-			if (neighbor->GetState() == Cell::State::ShipHit) {
+			if (neighbor->GetState() == Cell::State::ShipHit &&
+				visited.find(neighbor) == visited.end()) {
 				// Keep exploring connected hit cells
 				toProcess.push(neighbor);
+				visited.insert(neighbor);
 			}
 		}
 	}
 
 	// No intact Ship cells found -> the whole ship is sunk
+	/*for (const auto& cell : visited)
+	{
+		cell->ChangeState(Cell::State::ShipSunk);
+	}*/
 	MarkShipSunk(target);
+
 	return ShotResult::HitAndSunk;
 }
 
@@ -223,6 +233,7 @@ void Grid::ChangeStateForShip(Vector2Int firstCellCoord, int shipSize, bool isVe
 void Grid::MarkShipSunk(Cell& startingCell)
 {
 	assert(startingCell.GetState() != Cell::State::ShipSunk);
+	assert(startingCell.GetState() != Cell::State::Ship);
 	startingCell.ChangeState(Cell::State::ShipSunk);
 	for (int dir = 0; dir < (int)NeighborDirection::Length; dir++)
 	{
@@ -231,7 +242,6 @@ void Grid::MarkShipSunk(Cell& startingCell)
 			continue;
 		switch (neighbor->GetState()) {
 		case Cell::State::ShipHit:
-		case Cell::State::Ship:
 			MarkShipSunk(*neighbor);
 			break;
 		case Cell::State::Default:

@@ -19,7 +19,7 @@ public:
 	}
 
 	Grid::ShotResult ReceiveShot(const Vector2Int coord) 
-	{ 
+	{
 		return myGrid.GetResult(coord);
 	};
 protected:
