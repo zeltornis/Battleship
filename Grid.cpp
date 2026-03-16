@@ -82,8 +82,9 @@ Grid::ShotResult Grid::FloodFillShip(Cell& target)
 		toProcess.pop();
 
 		// Only loop through N, W, S, E
-		for (int dir = 0; dir < (int)NeighborDirection::Length; dir+=2) {
-			Cell* neighbor = GetNeighborMut(*current, (NeighborDirection)dir);
+		for (const auto& dir : Vector2Int::Cardinals)
+		{
+			Cell* neighbor = GetNeighbor(*current, dir);
 			if (!neighbor) continue;
 
 			if (neighbor->GetState() == Cell::State::Ship) {
@@ -209,9 +210,9 @@ bool Grid::IsCellAvailable(const Cell& cell) const
 	if (cell.GetState() == Cell::State::Ship)
 		return false;
 	// Check neighbors:
-	for (int dir = 0; dir < (int)NeighborDirection::Length; dir++)
+	for (const auto& dir : Vector2Int::AllDirections)
 	{
-		const auto neighbor = GetNeighbor(cell, (NeighborDirection)dir);
+		const auto neighbor = GetNeighbor(cell, dir);
 		if (neighbor && neighbor->GetState() == Cell::State::Ship)
 			return false;
 	}
@@ -236,9 +237,9 @@ void Grid::MarkShipSunk(Cell& startingCell)
 	assert(startingCell.GetState() != Cell::State::ShipSunk);
 	assert(startingCell.GetState() != Cell::State::Ship);
 	startingCell.ChangeState(Cell::State::ShipSunk);
-	for (int dir = 0; dir < (int)NeighborDirection::Length; dir++)
+	for (const auto& dir : Vector2Int::AllDirections)
 	{
-		auto neighbor = GetNeighborMut(startingCell, (NeighborDirection)dir);
+		auto neighbor = GetNeighbor(startingCell, dir);
 		if (!neighbor)
 			continue;
 		switch (neighbor->GetState()) {
@@ -252,73 +253,19 @@ void Grid::MarkShipSunk(Cell& startingCell)
 	}
 }
 
-const Cell* Grid::GetNeighbor(const Cell& cell, NeighborDirection direction) const
+const Cell* Grid::GetNeighbor(const Cell& cell, Vector2Int direction) const
 {
-	Vector2Int neighbor = { cell.GetCol(), cell.GetRow() };
-	switch (direction)
-	{
-	case NeighborDirection::N:
-		neighbor.y -= 1;
-		break;
-	case NeighborDirection::NE:
-		neighbor.x += 1; neighbor.y -= 1;
-		break;
-	case NeighborDirection::E:
-		neighbor.x += 1;
-		break;
-	case NeighborDirection::SE:
-		neighbor.x += 1; neighbor.y += 1;
-		break;
-	case NeighborDirection::S:
-		neighbor.y += 1;
-		break;
-	case NeighborDirection::SW:
-		neighbor.x -= 1; neighbor.y += 1;
-		break;
-	case NeighborDirection::W:
-		neighbor.x -= 1;
-		break;
-	case NeighborDirection::NW:
-		neighbor.x -= 1; neighbor.y -= 1;
-		break;
-	}
-
+	const Vector2Int neighbor = { cell.GetCol() + direction.x, 
+							cell.GetRow() + direction.y };
 	if (CellCoordInGrid(neighbor))
 		return &cells.at(CoordsTo1DIndex(neighbor));
 	return nullptr; // neighbor outside grid
 }
 
-Cell* Grid::GetNeighborMut(Cell& cell, NeighborDirection direction)
+Cell* Grid::GetNeighbor(Cell& cell, Vector2Int direction)
 {
-	Vector2Int neighbor = { cell.GetCol(), cell.GetRow() };
-	switch (direction)
-	{
-	case NeighborDirection::N:
-		neighbor.y -= 1;
-		break;
-	case NeighborDirection::NE:
-		neighbor.x += 1; neighbor.y -= 1;
-		break;
-	case NeighborDirection::E:
-		neighbor.x += 1;
-		break;
-	case NeighborDirection::SE:
-		neighbor.x += 1; neighbor.y += 1;
-		break;
-	case NeighborDirection::S:
-		neighbor.y += 1;
-		break;
-	case NeighborDirection::SW:
-		neighbor.x -= 1; neighbor.y += 1;
-		break;
-	case NeighborDirection::W:
-		neighbor.x -= 1;
-		break;
-	case NeighborDirection::NW:
-		neighbor.x -= 1; neighbor.y -= 1;
-		break;
-	}
-
+	const Vector2Int neighbor = { cell.GetCol() + direction.x,
+						cell.GetRow() + direction.y };
 	if (CellCoordInGrid(neighbor))
 		return &cells.at(CoordsTo1DIndex(neighbor));
 	return nullptr; // neighbor outside grid

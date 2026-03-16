@@ -75,8 +75,7 @@ private:
 
 	std::optional<int> lastHighlightedIndex;
 
-	enum NeighborDirection { N, NE, E, SE, S, SW, W, NW, Length };
-	const Cell* GetNeighbor(const Cell& cell, NeighborDirection direction) const;
-	Cell* GetNeighborMut(Cell& cell, NeighborDirection direction);
+	const Cell* GetNeighbor(const Cell& cell, Vector2Int direction) const;
+	Cell* GetNeighbor(Cell& cell, Vector2Int direction);
 };
 

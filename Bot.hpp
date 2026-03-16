@@ -59,6 +59,7 @@ public:
 
 private:
     RandomEngine& rng;
+    Vector2Int lastShipHitCoord;
 
 };
 
