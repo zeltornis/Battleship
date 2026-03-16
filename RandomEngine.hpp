@@ -26,6 +26,12 @@ public:
 	{
 		return arr.at(GetRandInt(0, N - 1));
 	}
+
+	template <typename T>
+	const T& ChooseRandom(const std::vector<T>& vec) const
+	{
+		return vec.at(GetRandInt(0, vec.size() - 1));
+	}
 	
 private:
 	mutable std::mt19937 rnd;
