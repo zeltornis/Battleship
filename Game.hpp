@@ -1,0 +1,53 @@
+#pragma once
+#include "Player.hpp"
+#include "Bot.hpp"
+#include "raylib.h"
+#include "RandomEngine.hpp"
+
+class Game
+{
+	static Game* instance;
+	RandomEngine rng;
+	Player player;
+	Bot bot;
+
+	Game()
+		:
+		player({ 100, 150 }, 100),
+		rng(),
+		bot(rng)
+	{
+		bot.SetOpponent(&player);
+		player.SetOpponent(&bot);
+		gameState = GameState::ShipPlacement;
+	}
+public:
+	static Game& Get()
+	{
+		if (!instance)
+			instance = new Game();
+		return *instance;
+	}
+
+	void Update();
+
+	void DrawFrame();
+
+private:
+	inline static constexpr std::array<int, 10> shipSizes
+		= { 4, 3, 3, 2, 2, 2, 1, 1, 1, 1 };
+
+	enum GameState {
+		ShipPlacement,
+		GamePreparation,
+		PlayerTurn,
+		BotTurn
+	};
+	GameState gameState;
+
+	void ShipPlacementUpdate();
+	void GamePreparationUpdate();
+	void PlayerTurnUpdate();
+	void BotTurnUpdate();
+};
+
