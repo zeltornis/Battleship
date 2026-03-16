@@ -5,6 +5,26 @@ struct Vector2Int
     int x;
     int y;
 
+    Vector2Int operator+(const Vector2Int& other) const
+    {
+        return Vector2Int{ x + other.x, y + other.y };
+    }
+
+    Vector2Int operator-(const Vector2Int& other) const
+    {
+        return Vector2Int{ x - other.x, y - other.y };
+    }
+
+    Vector2Int operator-() const
+    {
+        return Vector2Int{ -x, -y };
+    }
+
+    bool operator==(const Vector2Int other) const
+    {
+        return x == other.x && y == other.y;
+    }
+
     static const Vector2Int Right;
     static const Vector2Int Left;
     static const Vector2Int Up;
