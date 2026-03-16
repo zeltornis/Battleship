@@ -258,28 +258,28 @@ const Cell* Grid::GetNeighbor(const Cell& cell, NeighborDirection direction) con
 	switch (direction)
 	{
 	case NeighborDirection::N:
-		neighbor.y += 1;
+		neighbor.y -= 1;
 		break;
 	case NeighborDirection::NE:
-		neighbor.x += 1; neighbor.y += 1;
+		neighbor.x += 1; neighbor.y -= 1;
 		break;
 	case NeighborDirection::E:
 		neighbor.x += 1;
 		break;
 	case NeighborDirection::SE:
-		neighbor.x += 1; neighbor.y -= 1;
+		neighbor.x += 1; neighbor.y += 1;
 		break;
 	case NeighborDirection::S:
-		neighbor.y -= 1;
+		neighbor.y += 1;
 		break;
 	case NeighborDirection::SW:
-		neighbor.x -= 1; neighbor.y -= 1;
+		neighbor.x -= 1; neighbor.y += 1;
 		break;
 	case NeighborDirection::W:
 		neighbor.x -= 1;
 		break;
 	case NeighborDirection::NW:
-		neighbor.x -= 1; neighbor.y += 1;
+		neighbor.x -= 1; neighbor.y -= 1;
 		break;
 	}
 
@@ -294,28 +294,28 @@ Cell* Grid::GetNeighborMut(Cell& cell, NeighborDirection direction)
 	switch (direction)
 	{
 	case NeighborDirection::N:
-		neighbor.y += 1;
+		neighbor.y -= 1;
 		break;
 	case NeighborDirection::NE:
-		neighbor.x += 1; neighbor.y += 1;
+		neighbor.x += 1; neighbor.y -= 1;
 		break;
 	case NeighborDirection::E:
 		neighbor.x += 1;
 		break;
 	case NeighborDirection::SE:
-		neighbor.x += 1; neighbor.y -= 1;
+		neighbor.x += 1; neighbor.y += 1;
 		break;
 	case NeighborDirection::S:
-		neighbor.y -= 1;
+		neighbor.y += 1;
 		break;
 	case NeighborDirection::SW:
-		neighbor.x -= 1; neighbor.y -= 1;
+		neighbor.x -= 1; neighbor.y += 1;
 		break;
 	case NeighborDirection::W:
 		neighbor.x -= 1;
 		break;
 	case NeighborDirection::NW:
-		neighbor.x -= 1; neighbor.y += 1;
+		neighbor.x -= 1; neighbor.y -= 1;
 		break;
 	}
 
