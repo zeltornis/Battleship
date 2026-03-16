@@ -60,6 +60,7 @@ void Grid::ApplyShot(Vector2Int cellCoord, Grid::ShotResult result)
 		cells.at(index).ChangeState(Cell::State::ShipHit);
 		break;
 	case Grid::HitAndSunk:
+	case Grid::SunkLastShip:
 		MarkShipSunk(cells.at(index));
 		break;
 	}

@@ -41,13 +41,15 @@ private:
 		ShipPlacement,
 		GamePreparation,
 		PlayerTurn,
-		BotTurn
+		BotTurn,
+		GameOver
 	};
 	GameState gameState;
 
 	void ShipPlacementUpdate();
 	void GamePreparationUpdate();
-	void PlayerTurnUpdate();
-	void BotTurnUpdate();
+	void TurnUpdate(Actor& activeActor);
+	void SwitchTurn();
+	void GameOverUpdate();
 };
 

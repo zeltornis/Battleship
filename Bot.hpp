@@ -1,9 +1,13 @@
 #pragma once
 #include "Actor.hpp"
 #include "RandomEngine.hpp"
-#include <iostream>
 
 #define TEST_RUN
+
+#ifdef TEST_RUN
+#include <iostream>
+#endif // TEST_RUN
+
 
 class Bot :
     public Actor
@@ -37,6 +41,7 @@ public:
 #endif // TEST_RUN
 
             myGrid.PlaceShip(randomCoord, size, isVertical);
+            remainingShipCells += size;
         }
     }
 

@@ -52,8 +52,11 @@ public:
 	bool CanPlaceShip(Vector2Int cellCoord, int shipSize, bool isVertical) const;
 	bool CanShootCell(Vector2 mousePosition) const;
 	bool CanShootCell(Vector2Int cellCoord) const;
+
+	// Attempts to place a ship at the coordinates; returns success
 	bool PlaceShip(Vector2 mousePosition, int shipSize, bool isVertical);
 	bool PlaceShip(Vector2Int cellCoord, int shipSize, bool isVertical);
+
 	void ApplyShot(Vector2Int cellCoord, ShotResult result);
 	ShotResult GetResult(Vector2Int cellCoord);
 	Vector2Int GetRandomCellCoord(const RandomEngine& rng) const;

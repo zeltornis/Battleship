@@ -31,6 +31,7 @@ public:
             if (!myGrid.PlaceShip(mousePosition, shipSize, isShipToPlaceVertical))
                 return false;
             shipSizeIndex++;
+            remainingShipCells += shipSize;
             if (shipSizeIndex == shipSizes.size())
                 return true;
         }

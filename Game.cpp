@@ -2,6 +2,10 @@
 
 #define TEST_RUN
 
+#ifdef TEST_RUN
+#include <iostream>
+#endif // TEST_RUN
+
 Game* Game::instance = nullptr;
 
 void Game::Update()
@@ -14,10 +18,13 @@ void Game::Update()
 		GamePreparationUpdate();
 		break;
 	case PlayerTurn:
-		PlayerTurnUpdate();
+		TurnUpdate(player);
 		break;
 	case BotTurn:
-		BotTurnUpdate();
+		TurnUpdate(bot);
+		break;
+	case GameOver:
+		GameOverUpdate();
 		break;
 	}
 }
@@ -63,34 +70,34 @@ void Game::GamePreparationUpdate()
 	std::cout << isPlayerTurn;
 }
 
-void Game::PlayerTurnUpdate()
+void Game::TurnUpdate(Actor& activeActor)
 {
-	auto turnResult = player.TakeTurn();
+	auto turnResult = activeActor.TakeTurn();
 	switch (turnResult) {
 	case Grid::Hit:
 		// do something
 		return;
 	case Grid::Missed:
-		gameState = BotTurn;
+		SwitchTurn();
 		return;
 	case Grid::SunkLastShip:
-		// do something
+#ifdef TEST_RUN
+		std::cout << (gameState == PlayerTurn? "Player wins" : "Bot wins");
+#endif // TEST_RUN
+		gameState = GameOver;
 		return;
 	}
 }
 
-void Game::BotTurnUpdate()
+void Game::SwitchTurn()
 {
-	auto turnResult = bot.TakeTurn();
-	switch (turnResult) {
-	case Grid::Hit:
-		// do something
-		return;
-	case Grid::Missed:
+	if (gameState == PlayerTurn)
+		gameState = BotTurn;
+	else
 		gameState = PlayerTurn;
-		return;
-	case Grid::SunkLastShip:
-		// do something
-		return;
-	}
+}
+
+void Game::GameOverUpdate()
+{
+
 }
