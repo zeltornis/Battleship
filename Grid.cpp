@@ -174,8 +174,17 @@ bool Grid::CanShootCell(Vector2 mousePosition) const
 
 bool Grid::CanShootCell(Vector2Int cellCoord) const
 {
+	if (!CellCoordInGrid(cellCoord))
+		return false;
 	int index = CoordsTo1DIndex(cellCoord);
 	return cells.at(index).GetState() == Cell::State::Default;
+}
+
+bool Grid::IsCellEmpty(Vector2Int cellCoord) const
+{
+	assert(CellCoordInGrid(cellCoord));
+	int index = CoordsTo1DIndex(cellCoord);
+	return cells.at(index).GetState() == Cell::State::Empty;
 }
 
 std::optional<Vector2Int> Grid::GetCellCoord(Vector2 mousePosition) const

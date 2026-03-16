@@ -48,10 +48,16 @@ public:
 
 	void ShowShipToPlace(Vector2 mousePosition, int shipSize, bool isVertical);
 	void HighlightTargetCell(Vector2 mousePosition);
+
+	// Deretmines if a ship can be placed at the coordinates
 	bool CanPlaceShip(Vector2 mousePosition, int shipSize, bool isVertical) const;
 	bool CanPlaceShip(Vector2Int cellCoord, int shipSize, bool isVertical) const;
+
+	// Determines if the cell at coordinates is a valid target
 	bool CanShootCell(Vector2 mousePosition) const;
 	bool CanShootCell(Vector2Int cellCoord) const;
+
+	bool IsCellEmpty(Vector2Int cellCoord) const;
 
 	// Attempts to place a ship at the coordinates; returns success
 	bool PlaceShip(Vector2 mousePosition, int shipSize, bool isVertical);
@@ -61,13 +67,14 @@ public:
 	ShotResult GetResult(Vector2Int cellCoord);
 	Vector2Int GetRandomCellCoord(const RandomEngine& rng) const;
 	std::optional<Vector2Int> GetCellCoord(Vector2 mousePosition) const;
+	
+	bool CellCoordInGrid(Vector2Int cellCoord) const;
 
 private:
 	static int CoordsTo1DIndex(Vector2Int coords);
 	static int CoordsTo1DIndex(int col, int row);
 
 	bool PositionInGrid(Vector2 position) const;
-	bool CellCoordInGrid(Vector2Int cellCoord) const;
 	bool IsCellAvailable(const Cell& cell) const;
 	void ChangeStateForShip(Vector2Int firstCellCoord, int shipSize, bool isVertical, Cell::State newState);
 	void MarkShipSunk(Cell& startingCell);
