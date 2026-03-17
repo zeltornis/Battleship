@@ -1,13 +1,13 @@
 #pragma once
 #include <random>
+#include <assert.h>
 
 class RandomEngine
 {
 public:
 	RandomEngine(unsigned int seed = std::random_device{}())
 		: rnd(seed)
-	{
-	};
+	{};
 
 	int GetRandInt(int minInclusive, int maxInclusive) const
 	{
@@ -24,13 +24,15 @@ public:
 	template <typename T, std::size_t N>
 	const T& ChooseRandom(const std::array<T, N>& arr) const
 	{
+		assert(!arr.empty());
 		return arr.at(GetRandInt(0, N - 1));
 	}
 
 	template <typename T>
 	const T& ChooseRandom(const std::vector<T>& vec) const
 	{
-		return vec.at(GetRandInt(0, vec.size() - 1));
+		assert(!vec.empty());
+		return vec.at(GetRandInt(0, static_cast<int>(vec.size()) - 1));
 	}
 	
 private:
