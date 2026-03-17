@@ -35,16 +35,30 @@ The bot opponent uses a two-phase strategy:
 
 ## Building
 
-### Dependencies
-- [raylib](https://www.raylib.com/)
-- A C++17 compiler
+This project is based on [raylib-quickstart](https://github.com/raylib-extras/raylib-quickstart),
+which uses premake5 to generate build files. Raylib is included and built from source —
+no separate installation is required.
 
-### Build
+### Windows (Visual Studio 2022)
+1. Run `build-VisualStudio2022.bat`
+2. Open the generated `.sln` file
+3. Build and run from Visual Studio
 
-```
-cmake -B build
-cmake --build build
-```
+### Windows (MinGW-W64)
+1. Run `build-MinGW-W64.bat`
+2. Run `make` in the project root
+
+### Linux
+1. CD into the `build` folder
+2. Run `./premake5 gmake`
+3. CD back to the project root
+4. Run `make`
+
+### MacOS
+1. CD into the `build` folder
+2. Run `./premake5.osx gmake`
+3. CD back to the project root
+4. Run `make`
 
 ## Project Structure
 
