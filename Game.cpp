@@ -49,28 +49,23 @@ void Game::ShipPlacementUpdate()
 	if (shipPlacementDone)
 	{
 		bot.ShipPlacement(shipSizes);
-		gameState = GamePreparation;
-		/*bool isPlayerTurn = rng.GetRandBool();
+
+		bool isPlayerTurn = rng.GetRandBool();
 		if (isPlayerTurn)
 			gameState = PlayerTurn;
 		else
 			gameState = BotTurn;
-		std::cout << isPlayerTurn;*/
+#ifdef TEST_RUN
+		gameState = PlayerTurn;
+#endif // TEST_RUN
+
+		std::cout << isPlayerTurn;
 	}
 }
 
 void Game::GamePreparationUpdate()
 {
-	bool isPlayerTurn = rng.GetRandBool();
-	if (isPlayerTurn)
-		gameState = PlayerTurn;
-	else
-		gameState = BotTurn;
-#ifdef TEST_RUN
-	gameState = PlayerTurn;
-#endif // TEST_RUN
-
-	std::cout << isPlayerTurn;
+	
 }
 
 void Game::TurnUpdate(Actor& activeActor)

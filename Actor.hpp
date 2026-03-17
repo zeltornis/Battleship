@@ -32,7 +32,7 @@ public:
 		if (remainingShipCells == 0)
 			return Grid::SunkLastShip;
 		return result;
-	};
+	}
 protected:
 	Grid myGrid;
 	Grid targetGrid;

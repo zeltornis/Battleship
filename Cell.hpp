@@ -23,8 +23,7 @@ public:
 	Cell() = default;
 	Cell(int col, int row)
 		: col(col), row(row)
-	{
-	}
+	{}
 
 	void Draw(const Vector2 origin) const
 	{

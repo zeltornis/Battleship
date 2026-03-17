@@ -19,20 +19,25 @@ public:
 	Grid()
 	{
 		origin = Vector2{ 0, 0 };
-		for (int i = 0; i < dimension * dimension; i++) {
+		for (int i = 0; i < dimension * dimension; i++) 
+		{
 			cells[i] = Cell{ i / dimension, i % dimension };
 		}
 	}
+
 	void SetOrigin(Vector2 newOrigin)
 	{
 		origin = newOrigin;
 	}
+
 	void Draw() const
 	{
-		for (const auto& cell : cells) {
+		for (const auto& cell : cells) 
+		{
 			cell.Draw(origin);
 		}
 	}
+
 	static int CalculateOffset(int pixelsBetweenGrids)
 	{
 		return Cell::GetNCellsSize(dimension) + pixelsBetweenGrids;
