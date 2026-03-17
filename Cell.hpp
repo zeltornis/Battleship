@@ -29,10 +29,10 @@ public:
 	{
 		float x = origin.x + GetNCellsSize(col);
 		float y = origin.y + GetNCellsSize(row);
-		DrawRectangle(x, y, kCellSize, kCellSize, currentColor);
+		Rectangle rec = Rectangle{ x, y, kCellSize, kCellSize };
+		DrawRectangleRec(rec, currentColor);
 		if (isHighlighted)
 		{
-			Rectangle rec = Rectangle{ x, y, kCellSize, kCellSize };
 			DrawRectangleLinesEx(rec, kPadding, kHighlightColor);
 		}
 	}
