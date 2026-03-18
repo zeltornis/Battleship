@@ -21,7 +21,7 @@ void Game::Update()
 		TurnUpdate(player);
 		break;
 	case BotTurn:
-		while (!WaitForSeconds(BotTurnDelay))
+		while (!WaitForSeconds(kBotTurnDelay))
 			return;
 		elapsedSeconds = 0.0;
 		TurnUpdate(bot);
@@ -36,7 +36,7 @@ void Game::DrawFrame()
 {
 	BeginDrawing();
 
-	ClearBackground(SKYBLUE);
+	ClearBackground(kBackgroundColor);
 
 	player.Draw();
 
