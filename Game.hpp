@@ -55,6 +55,6 @@ private:
 	bool WaitForSeconds(float seconds);
 	void GameOverUpdate();
 
-	float elapsedSeconds{ 0.0 };
+	float elapsedSeconds{};
 };
 

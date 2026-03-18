@@ -14,10 +14,11 @@ Grid::ShotResult Player::TakeTurn()
 {
     Vector2 mousePosition = GetMousePosition();
     //TODO: separate logic from drawing
-    targetGrid.HighlightTargetCell(mousePosition);
     auto targetCell = targetGrid.GetCellCoord(mousePosition);
-    if (targetCell &&
-        IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+    if (!targetCell)
+        return Grid::NoResult;
+    targetGrid.HighlightTargetCell(*targetCell);
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
         targetGrid.CanShootCell(*targetCell))
     {
         auto result = opponentPtr->ReceiveShot(*targetCell);

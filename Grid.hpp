@@ -52,7 +52,7 @@ public:
 	};
 
 	void ShowShipToPlace(Vector2 mousePosition, int shipSize, bool isVertical);
-	void HighlightTargetCell(Vector2 mousePosition);
+	void HighlightTargetCell(Vector2Int cellCoord);
 
 	// Deretmines if a ship can be placed at the coordinates
 	bool CanPlaceShip(Vector2 mousePosition, int shipSize, bool isVertical) const;
@@ -68,9 +68,13 @@ public:
 	bool PlaceShip(Vector2 mousePosition, int shipSize, bool isVertical);
 	bool PlaceShip(Vector2Int cellCoord, int shipSize, bool isVertical);
 
+	// Updates the grid applying the result of a shot
 	void ApplyShot(Vector2Int cellCoord, ShotResult result);
+
 	ShotResult GetResult(Vector2Int cellCoord);
+
 	Vector2Int GetRandomCellCoord(const RandomEngine& rng) const;
+
 	std::optional<Vector2Int> GetCellCoord(Vector2 mousePosition) const;
 	
 	bool CellCoordInGrid(Vector2Int cellCoord) const;

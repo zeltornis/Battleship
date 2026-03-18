@@ -18,16 +18,13 @@ void Grid::ShowShipToPlace(Vector2 mousePosition, int shipSize, bool isVertical)
 	ChangeStateForShip(cellCoord.value(), shipSize, isVertical, Cell::State::ShipPlacement);
 }
 
-void Grid::HighlightTargetCell(Vector2 mousePosition)
+void Grid::HighlightTargetCell(Vector2Int cellCoord)
 {
 	// Clear last frame's highlights:
 	if (lastHighlightedIndex)
 		cells.at(*lastHighlightedIndex).SetHighlight(false);
 
-	auto cellCoord = GetCellCoord(mousePosition);
-	if (!cellCoord)
-		return;
-	int cellIndex = CoordsTo1DIndex(*cellCoord);
+	int cellIndex = CoordsTo1DIndex(cellCoord);
 	cells.at(cellIndex).SetHighlight(true);
 	lastHighlightedIndex = cellIndex;
 }
