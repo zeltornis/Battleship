@@ -1,11 +1,10 @@
 #include "Player.hpp"
 
-Player::Player(Vector2 origin, int pixelsBetweenGrids)
+Player::Player(Vector2 myGridCenter, Vector2 targetGridCenter)
     : Actor()
 {
-    myGrid.SetOrigin(origin);
-    int offset = Grid::CalculateOffset(pixelsBetweenGrids);
-    targetGrid.SetOrigin(Vector2{ origin.x + offset, origin.y });
+    myGrid.SetCenter(myGridCenter);
+    targetGrid.SetCenter(targetGridCenter);
     shipSizeIndex = 0;
     isShipToPlaceVertical = false;
 }

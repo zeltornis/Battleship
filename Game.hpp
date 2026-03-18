@@ -13,7 +13,8 @@ class Game
 
 	Game()
 		:
-		player({ 100, 150 }, 100),
+		player(Vector2{ (float)GetScreenWidth() * 0.28f, (float)GetScreenHeight() * 0.52f },
+			   Vector2{ (float)GetScreenWidth() * 0.72f, (float)GetScreenHeight() * 0.52f }),
 		rng(),
 		bot(rng)
 	{

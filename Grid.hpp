@@ -14,34 +14,26 @@ private:
 	std::array<Cell, dimension* dimension> cells;
 
 	Vector2 origin;
+	Vector2 center;
 
 public:
 	Grid()
 	{
 		origin = Vector2{ 0, 0 };
+		center = Vector2{ 0, 0 };
 		for (int i = 0; i < dimension * dimension; i++) 
 		{
 			cells[i] = Cell{ i / dimension, i % dimension };
 		}
 	}
 
-	void SetOrigin(Vector2 newOrigin)
+	void SetCenter(Vector2 newCenter)
 	{
-		origin = newOrigin;
+		center = newCenter;
+		SetOriginFromCenter();
 	}
 
-	void Draw() const
-	{
-		for (const auto& cell : cells) 
-		{
-			cell.Draw(origin);
-		}
-	}
-
-	static int CalculateOffset(int pixelsBetweenGrids)
-	{
-		return Cell::GetNCellsSize(dimension) + pixelsBetweenGrids;
-	}
+	void Draw() const;
 
 	enum ShotResult {
 		NoResult,
@@ -69,6 +61,9 @@ public:
 	bool PlaceShip(Vector2 mousePosition, int shipSize, bool isVertical);
 	bool PlaceShip(Vector2Int cellCoord, int shipSize, bool isVertical);
 
+	// Attempts to place a ship at the current shipToPlace cells; returns success
+	bool PlaceShip();
+
 	// Updates the grid applying the result of a shot
 	void ApplyShot(Vector2Int cellCoord, ShotResult result);
 
@@ -83,6 +78,8 @@ public:
 private:
 	static int CoordsTo1DIndex(Vector2Int coords);
 	static int CoordsTo1DIndex(int col, int row);
+
+	void SetOriginFromCenter();
 
 	bool PositionInGrid(Vector2 position) const;
 	bool IsCellAvailable(const Cell& cell) const;

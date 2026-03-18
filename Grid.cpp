@@ -3,18 +3,49 @@
 #include <stack>
 #include <unordered_set>
 
+void Grid::Draw() const
+{
+	for (const auto& cell : cells)
+	{
+		cell.Draw(origin);
+	}
+	char letter = 'a';
+	for (int i = 0; i < dimension; i++, letter++)
+	{
+		int letterX = origin.x + Cell::GetNCellsSize(i);
+		int letterY = origin.y + Cell::GetNCellsSize(dimension);
+		DrawText(TextFormat("%c", letter), letterX, letterY, 10, RAYWHITE);
+	}
+	char number = '1';
+	int numberX = origin.x - Cell::GetNCellsSize(1) * 0.25f;
+	int numberY{};
+	for (int i = 0; i < dimension - 1; i++, number++)
+	{
+		numberY = origin.y + Cell::GetNCellsSize(dimension - i - 1);
+		DrawText(TextFormat("%c", number), numberX, numberY, 10, RAYWHITE);
+	}
+	numberY = origin.y + Cell::GetNCellsSize(0);
+	DrawText(TextFormat("10"), numberX, numberY, 10, RAYWHITE);
+}
+
 void Grid::ShowShipToPlace(Vector2 mousePosition, int shipSize, bool isVertical)
 {
-	if (!CanPlaceShip(mousePosition, shipSize, isVertical))
-		return;
 	// Clear last frame's ship to place:
 	for (auto& cell : cells)
 	{
 		if (cell.GetState() == Cell::State::ShipPlacement)
 			cell.ChangeState(Cell::State::Default);
+		if (cell.GetState() == Cell::State::ShipPlacementInvalid)
+			cell.RevertState();
 	}
-
+	if (!PositionInGrid(mousePosition))
+		return;
 	auto cellCoord = GetCellCoord(mousePosition);
+	if (!CanPlaceShip(mousePosition, shipSize, isVertical))
+	{
+		ChangeStateForShip(cellCoord.value(), shipSize, isVertical, Cell::State::ShipPlacementInvalid);
+		return;
+	}
 	ChangeStateForShip(cellCoord.value(), shipSize, isVertical, Cell::State::ShipPlacement);
 }
 
@@ -48,6 +79,20 @@ bool Grid::PlaceShip(Vector2Int cellCoord, int shipSize, bool isVertical)
 		return false;
 	ChangeStateForShip(cellCoord, shipSize, isVertical, Cell::State::Ship);
 	return true;
+}
+
+bool Grid::PlaceShip()
+{
+	bool result = false;
+	for (auto& cell : cells)
+	{
+		if (cell.GetState() == Cell::State::ShipPlacement)
+		{
+			cell.ChangeState(Cell::State::Ship);
+			result = true;
+		}
+	}
+	return result;
 }
 
 void Grid::ApplyShot(Vector2Int cellCoord, Grid::ShotResult result)
@@ -237,9 +282,17 @@ void Grid::ChangeStateForShip(Vector2Int firstCellCoord, int shipSize, bool isVe
 	for (int i = 0; i < shipSize; i++)
 	{
 		if (isVertical)
+		{
+			if (row + i >= dimension)
+				continue;
 			cells.at(col * dimension + row + i).ChangeState(newState);
+		}
 		else
+		{
+			if (col + i >= dimension)
+				continue;
 			cells.at((col + i) * dimension + row).ChangeState(newState);
+		}
 	}
 }
 
@@ -291,5 +344,11 @@ int Grid::CoordsTo1DIndex(Vector2Int coords)
 int Grid::CoordsTo1DIndex(int col, int row)
 {
 	return col * dimension + row;
+}
+
+void Grid::SetOriginFromCenter()
+{
+	origin.x = center.x - (float)Cell::GetNCellsSize(dimension) / 2.0;
+	origin.y = center.y - (float)Cell::GetNCellsSize(dimension) / 2.0;
 }
 

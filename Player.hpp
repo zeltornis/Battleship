@@ -5,7 +5,7 @@ class Player :
     public Actor
 {
 public:
-    Player(Vector2 origin, int pixelsBetweenGrids);
+    Player(Vector2 myGridCenter, Vector2 targetGridCenter);
 
     //TODO: refactor using std::span
     template <std::size_t N>
@@ -20,7 +20,7 @@ public:
         myGrid.ShowShipToPlace(mousePosition, shipSize, isShipToPlaceVertical);
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
         {
-            if (!myGrid.PlaceShip(mousePosition, shipSize, isShipToPlaceVertical))
+            if (!myGrid.PlaceShip())
                 return false;
             shipSizeIndex++;
             remainingShipCells += shipSize;
