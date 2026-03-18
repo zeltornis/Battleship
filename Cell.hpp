@@ -11,11 +11,11 @@ private:
 	int row = 0;
 
 	inline static constexpr Color kDefaultColor = RAYWHITE;
-	inline static constexpr Color kEmptyColor = LIGHTGRAY;
+	inline static constexpr Color kEmptyColor = { 0, 121, 202, 255 };
 	inline static constexpr Color kShipColor = BLACK;
 	inline static constexpr Color kShipPlacementColor = YELLOW;
-	inline static constexpr Color kShipHitColor = RED;
-	inline static constexpr Color kShipSunkColor = BROWN;
+	inline static constexpr Color kShipHitColor = { 204, 31, 45, 255 };
+	inline static constexpr Color kShipSunkColor = { 76, 63, 47, 180 };
 	inline static constexpr Color kHighlightColor = BLACK;
 
 	Color currentColor = kDefaultColor;

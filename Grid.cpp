@@ -21,12 +21,17 @@ void Grid::ShowShipToPlace(Vector2 mousePosition, int shipSize, bool isVertical)
 void Grid::HighlightTargetCell(Vector2Int cellCoord)
 {
 	// Clear last frame's highlights:
-	if (lastHighlightedIndex)
-		cells.at(*lastHighlightedIndex).SetHighlight(false);
+	ClearHighlight();
 
 	int cellIndex = CoordsTo1DIndex(cellCoord);
 	cells.at(cellIndex).SetHighlight(true);
 	lastHighlightedIndex = cellIndex;
+}
+
+void Grid::ClearHighlight()
+{
+	if (lastHighlightedIndex)
+		cells.at(*lastHighlightedIndex).SetHighlight(false);
 }
 
 bool Grid::PlaceShip(Vector2 mousePosition, int shipSize, bool isVertical)

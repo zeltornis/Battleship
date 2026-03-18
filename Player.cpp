@@ -23,6 +23,7 @@ Grid::ShotResult Player::TakeTurn()
     {
         auto result = opponentPtr->ReceiveShot(*targetCell);
         targetGrid.ApplyShot(*targetCell, result);
+        targetGrid.ClearHighlight();
         return result;
     }
     return Grid::NoResult;

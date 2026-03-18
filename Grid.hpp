@@ -53,6 +53,7 @@ public:
 
 	void ShowShipToPlace(Vector2 mousePosition, int shipSize, bool isVertical);
 	void HighlightTargetCell(Vector2Int cellCoord);
+	void ClearHighlight();
 
 	// Deretmines if a ship can be placed at the coordinates
 	bool CanPlaceShip(Vector2 mousePosition, int shipSize, bool isVertical) const;
